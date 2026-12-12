@@ -28,8 +28,16 @@
     --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "Cascadia Mono", Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
   }
   * { box-sizing: border-box; }
+  .size-anim {
+    transition:
+      font-size 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      gap 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
   html {
-    font-size: 14px;
+    font-size: clamp(14px, calc(14px + (100vw - 768px) * 0.0078125), 16px);
   }
   html, body {
     margin: 0; padding: 0; height: 100%;
@@ -63,12 +71,15 @@
   .container {
     position: absolute;
     inset: 0;
-    padding: 3rem;
+    padding: 42px;
     display: grid;
     grid-template-rows: auto 1fr auto;
     align-items: start;
     justify-items: start;
     pointer-events: none;
+  }
+  @media (min-width: 900px) {
+    .container { padding: 96px; }
   }
   .brand {
     display: block;
@@ -170,13 +181,14 @@
     canvas { transition: none; }
     .nav a, .nav a::after { transition: none; }
     .nav a:hover, .nav a:focus-visible { font-size: 1rem; }
+    .size-anim { transition: none; }
   }
 </style>
 </head>
 <body>
 <div class="stage">
   <canvas id="c" aria-hidden="true"></canvas>
-  <div class="container">
+  <div class="container size-anim">
     <h1 class="brand"><img src="assets/logo.png" alt="Comet Studio LOGO" draggable="false"></h1>
     <nav class="nav" aria-labelledby="nav-title">
       <h2 class="nav-title" id="nav-title">NAVIGATE</h2>
@@ -185,10 +197,13 @@
         <a href="mailto:zxrca2didi@gmail.com">- MAILTO</a>
       </div>
     </nav>
-    <p class="copyright">(C) Comet Studio 2026</p>
+    <p class="copyright">(C) Comet Studio <span id="year">2026</span></p>
   </div>
 </div>
 
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 <script>
 const VS = `#version 300 es
 void main(){
@@ -265,9 +280,17 @@ vec3 renderSilk(vec2 p, float t){
   float redHair = fibreLayer(dot(p, nR) + wpR - 0.10, dot(p, dR)*1.20, 31.0, -t*0.55, 60.0, 1.75);
 
   vec2 dT = normalize(vec2(0.985, 0.17));
-  vec2 nT = vec2(-dT.y, dT.x);
-  float wpT = 0.100 * sin(p.x*0.26 + p.y*0.10 + 0.30);
-  float tealHair = fibreLayer(dot(p, nT) + wpT - 0.08, dot(p, dT)*1.15, 41.0, t*0.45, 120.0, 1.35);
+  // Rotate the local fibre direction instead of offsetting its coordinate.
+  // This bends the filaments while keeping their spacing stable, so large
+  // bend values don't collapse into a dense field of straight lines.
+  float tealBend = 5.00;
+  float bendPhase = sin(p.x*0.55 - p.y*0.20 + 0.30);
+  float tealAngle = -0.05 * tealBend * bendPhase;
+  float ca = cos(tealAngle);
+  float sa = sin(tealAngle);
+  vec2 dTR = vec2(dT.x*ca - dT.y*sa, dT.x*sa + dT.y*ca);
+  vec2 nTR = vec2(-dTR.y, dTR.x);
+  float tealHair = fibreLayer(dot(p, nTR) - 0.08, dot(p, dTR)*1.15, 41.0, t*0.45, 120.0, 1.35);
 
   col += vec3(0.62, 0.070, 0.042) * redHair * bgMask * 0.13;
   col += vec3(0.10, 0.30, 0.29) * tealHair * bgMask * 0.14;

@@ -16,11 +16,12 @@ assets/apple-touch-icon.png
 
 ## 页面规格
 
-- 根字号 `14px`；容器 `padding: 3rem`，grid `auto 1fr auto`。
+- 根字号：`clamp(14px, 14px + (100vw - 768px) * 0.0078125, 16px)`；`≤768px` 为 `14px`，`768–1024px` 连续过渡，`≥1024px` 为 `16px`，字体和 Logo 平滑缩放。
+- 容器 padding：`42px`（手机）/ `96px`（`≥900px` 桌面），在 900px 跳变；`.size-anim` 应用于 `.container` 做 `0.45s` padding 过渡。padding 使用 px 端点，避免与根字号叠加产生尾巴。
 - Logo：左上角，`5rem × 5rem`。
 - NAVIGATE：grid 第二行，`align-self: center`、`justify-self: start`；标题与导航项间距 `1.2rem`，导航项之间 `0.5rem`；`1rem` 等宽字体。
 - 悬停 / 聚焦：导航链接字号 `1rem → 2rem`，通过布局撑开周围元素；下划线由左侧展开；过渡 `0.4s`；减少动态效果时取消放大。
-- 版权：左下角，`(C) Comet Studio 2026`，`0.8rem`。
+- 版权：左下角，`(C) Comet Studio <year>`，`0.8rem`；年份由 JS 动态设置为本机当前年份（回退 2026）。
 - 背景：cover 铺满，锚点 `x = 0.8`、`y = 0.7`（从上往下）；海报作为首屏与回退。
 - 动画：`SILK_SPEED = 3.0`，`GRAIN_FPS = 30.0`。
 
