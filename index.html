@@ -434,7 +434,7 @@ void main(){
   // no WebGL work is started at all.
   if (reducedMotion && !forceMotion) return;
 
-  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power' });
   if (!gl) return;
 
   try {
