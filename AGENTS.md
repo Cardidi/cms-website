@@ -21,7 +21,7 @@ assets/apple-touch-icon.png
 - NAVIGATE：grid 第二行，`align-self: center`、`justify-self: start`；标题与导航项间距 `1.2rem`，导航项之间 `0.5rem`；`1rem` 等宽字体。
 - 悬停 / 聚焦：导航链接字号 `1rem → 2rem`，通过布局撑开周围元素；下划线由左侧展开；过渡 `0.4s`；减少动态效果时取消放大。
 - 版权：左下角，`(C) Comet Studio 2026`，`0.8rem`。
-- 背景：cover 铺满，锚点 `x = 0.8`、`y = 0.5`；海报作为首屏与回退。
+- 背景：cover 铺满，锚点 `x = 0.8`、`y = 0.7`（从上往下）；海报作为首屏与回退。
 - 动画：`SILK_SPEED = 3.0`，`GRAIN_FPS = 30.0`。
 
 ## 本地预览
@@ -37,4 +37,5 @@ python -m http.server 8000
 - Remote：`git@github.com:Cardidi/cms-website.git`
 - Branch：`main`
 - GitHub Pages：Settings → Pages → Deploy from a branch → `main` / `(root)`
-- 站点地址：`https://cardidi.github.io/cms-website/`
+- 自定义域名：`comet.studio`（CNAME）
+- 站点地址：`https://comet.studio/`

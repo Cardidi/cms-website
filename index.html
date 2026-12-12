@@ -49,7 +49,7 @@
     overflow: hidden;
     background-color: #000;
     background-image: url("assets/poster.jpg");
-    background-position: 80% 50%;
+    background-position: 80% 70%;
     background-size: cover;
     background-repeat: no-repeat;
   }
@@ -210,7 +210,7 @@ const float PI  = 3.14159265359;
 const float TAU = 6.28318530718;
 const mat2  R2  = mat2(0.80, 0.60, -0.60, 0.80);
 const float SCENE_ASPECT = 16.0 / 9.0;
-const vec2  ANCHOR = vec2(0.80, 0.50);
+const vec2  ANCHOR = vec2(0.80, 0.70);
 
 float hash21(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
 float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f); float a = hash21(i); float b = hash21(i+vec2(1.0,0.0)); float c = hash21(i+vec2(0.0,1.0)); float d = hash21(i+vec2(1.0,1.0)); return mix(mix(a,b,u.x), mix(c,d,u.x), u.y); }
@@ -336,15 +336,16 @@ void main(){
   vec2 fp = gl_FragCoord.xy;
   float flow = uFlow;
 #endif
-  // Cover-fit the 16:9 artwork into the viewport, anchored at (0.6, 0.5),
-  // so phones and ultrawide screens are filled with no letterboxing.
-  vec2 surface = fp / uRes;
+  // Cover-fit the 16:9 artwork into the viewport, anchored at (0.8, 0.7),
+  // measured from the top-left, so phones and ultrawide screens are filled
+  // with no letterboxing.
+  vec2 surface = vec2(fp.x / uRes.x, 1.0 - fp.y / uRes.y);
   float aspect = uRes.x / uRes.y;
   float visW = min(1.0, aspect / SCENE_ASPECT);
   float visH = min(1.0, SCENE_ASPECT / aspect);
   vec2 sceneUV = vec2((1.0 - visW) * ANCHOR.x + surface.x * visW,
                       (1.0 - visH) * ANCHOR.y + surface.y * visH);
-  vec2 p = vec2((sceneUV.x - 0.5) * SCENE_ASPECT, sceneUV.y - 0.5);
+  vec2 p = vec2((sceneUV.x - 0.5) * SCENE_ASPECT, 0.5 - sceneUV.y);
   fragColor = vec4(renderSilk(p, flow), 1.0);
 }`;
 
