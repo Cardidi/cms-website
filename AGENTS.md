@@ -6,6 +6,8 @@ WebGL2 实时丝线艺术页。公开 README 只保留一句话。
 
 ```
 index.html
+styles.css
+silk.js
 favicon.png
 assets/logo.png
 assets/poster.jpg
@@ -13,6 +15,19 @@ assets/og.jpg
 assets/apple-touch-icon.png
 .nojekyll
 ```
+
+## 动画绑定
+
+- 动画、着色器和后处理全部在 `silk.js`。
+- `silk.js` 暴露 `window.SilkFilaments.mount(stage)`。
+- `silk.js` 以 `<script src="silk.js" defer>` 在 `<head>` 中加载；尾部只保留挂载绑定：
+  ```js
+  window.addEventListener('DOMContentLoaded', () => {
+    window.SilkFilaments.mount(document.querySelector('.stage'));
+  });
+  ```
+- `mount()` 会创建 `<canvas>`、插入为 `.stage` 的第一个子元素，并建立 WebGL2 渲染。
+- 减少动态效果、WebGL2 不可用或着色器失败时保留 `assets/poster.jpg` 海报。
 
 ## 页面规格
 

@@ -1,0 +1,161 @@
+:root {
+    color-scheme: dark;
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "Cascadia Mono", Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  .size-anim {
+    transition:
+      font-size 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      gap 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html {
+    font-size: clamp(14px, calc(14px + (100vw - 768px) * 0.0078125), 16px);
+  }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #000;
+  }
+  body {
+    min-height: 100svh;
+    overflow: hidden;
+    color: #e9efee;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .stage {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background-color: #000;
+    background-image: url("assets/poster.jpg");
+    background-position: 80% 70%;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+  canvas {
+    display: block;
+    width: 100%; height: 100%;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+  }
+  canvas.is-ready { opacity: 1; }
+  .container {
+    position: absolute;
+    inset: 0;
+    padding: 42px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    justify-items: start;
+    pointer-events: none;
+  }
+  @media (min-width: 900px) {
+    .container { padding: 96px; }
+  }
+  .brand {
+    display: block;
+    width: 5rem;
+    height: 5rem;
+    margin: 0;
+    padding: 0;
+    font-size: 0;
+    line-height: 0;
+    opacity: 0.92;
+  }
+  .brand img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.6));
+    -webkit-user-drag: none;
+  }
+  .nav {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    justify-self: start;
+    align-items: flex-start;
+    gap: 1.2rem;
+    pointer-events: auto;
+  }
+  .nav-title {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    color: rgba(233, 239, 238, 0.92);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 10px rgba(0, 0, 0, 0.75);
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .copyright {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    color: rgba(233, 239, 238, 0.5);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 10px rgba(0, 0, 0, 0.75);
+    white-space: nowrap;
+  }
+  .nav a {
+    position: relative;
+    display: inline-block;
+    padding: 0.1rem 0;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    color: rgba(233, 239, 238, 0.68);
+    text-decoration: none;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 10px rgba(0, 0, 0, 0.75);
+    white-space: nowrap;
+    transition: font-size 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+  }
+  .nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.1rem;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .nav a:hover,
+  .nav a:focus-visible {
+    color: rgba(233, 239, 238, 0.98);
+    font-size: 2rem;
+  }
+  .nav a:hover::after,
+  .nav a:focus-visible::after {
+    opacity: 0.7;
+    transform: scaleX(1);
+  }
+  .nav a:focus-visible {
+    outline: 1px solid rgba(233, 239, 238, 0.7);
+    outline-offset: 0.35rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    canvas { transition: none; }
+    .nav a, .nav a::after { transition: none; }
+    .nav a:hover, .nav a:focus-visible { font-size: 1rem; }
+    .size-anim { transition: none; }
+  }
