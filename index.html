@@ -23,12 +23,6 @@
 <meta name="twitter:image" content="assets/og.jpg">
 <link rel="stylesheet" href="styles.css">
 <script src="silk.js" defer></script>
-<script>
-  window.addEventListener('DOMContentLoaded', () => {
-    const year = document.getElementById('year');
-    if (year) year.textContent = new Date().getFullYear();
-  });
-</script>
 </head>
 <body>
 <div class="stage">
@@ -42,6 +36,10 @@
       </div>
     </nav>
     <p class="copyright">(C) Comet Studio <span id="year">2026</span></p>
+    <script>
+      const year = new Date().getFullYear();
+      document.getElementById('year').textContent = year >= 2017 ? year : 2017;
+    </script>
   </div>
 </div>
 
